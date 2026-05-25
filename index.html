@@ -177,10 +177,10 @@
             </div>
 
             <!-- Grid de Planos com Economia Integrada -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
+            <div id="clube-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch transition-all duration-300">
                 
-                <!-- Plano Quinzenal -->
-                <div class="bg-white rounded-2xl p-6 md:p-8 border border-sand-300 shadow-sm hover:border-gold-400 transition-all flex flex-col justify-between">
+                <!-- Plano Quinzenal (Ocultado dinamicamente no cabelo curto) -->
+                <div id="card-quinzenal" class="bg-white rounded-2xl p-6 md:p-8 border border-sand-300 shadow-sm hover:border-gold-400 transition-all flex flex-col justify-between">
                     <div class="space-y-4">
                         <div class="flex justify-between items-start">
                             <span class="text-[10px] font-bold text-gold-500 uppercase tracking-widest bg-gold-50 px-2.5 py-1 rounded">2x no Mês</span>
@@ -207,8 +207,8 @@
                     </div>
                 </div>
 
-                <!-- Plano Semanal -->
-                <div class="bg-white rounded-2xl p-6 md:p-8 border-2 border-gold-400 shadow-md relative overflow-hidden flex flex-col justify-between">
+                <!-- Plano Semanal (Sempre visível) -->
+                <div id="card-semanal" class="bg-white rounded-2xl p-6 md:p-8 border-2 border-gold-400 shadow-md relative overflow-hidden flex flex-col justify-between">
                     <div class="absolute top-0 right-0 bg-gold-400 text-white text-[9px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-bl-xl">Mais Recomendado</div>
                     
                     <div class="space-y-4">
@@ -670,25 +670,27 @@
 
         // Atualização Dinâmica da Proposta de Valor e Preços no Clube
         function updateClubeDisplay() {
+            const elCardQuinzenal = document.getElementById('card-quinzenal');
+            const elCardSemanal = document.getElementById('card-semanal');
+            const elGrid = document.getElementById('clube-grid');
+            
             const elQuinzenalInfo = document.getElementById('economia-quinzenal');
             const elSemanalInfo = document.getElementById('economia-semanal');
             const elPrecoSemanal = document.getElementById('preco-semanal');
             const elBtnSemanal = document.getElementById('btn-clube-semanal-acao');
 
             if (selectedClubeHair === 'curto') {
-                // Informações para Cabelo Curto
-                elQuinzenalInfo.innerHTML = `
-                    <div class="flex justify-between items-center text-[11px]">
-                        <span class="text-gray-500">2 Escovas avulsas custam:</span>
-                        <span class="font-medium text-gray-700">R$ 120,00</span>
-                    </div>
-                    <div class="text-gray-400 text-[10px] italic">Ideal para manutenção básica quinzenal</div>
-                `;
+                // Para cabelo curto, ocultamos o Quinzenal de R$ 170 (não é financeiramente lógico, avulso seria R$ 120)
+                elCardQuinzenal.classList.add('hidden');
+                
+                // Centraliza e ajusta o layout para mostrar apenas o card Semanal elegante
+                elGrid.className = "grid grid-cols-1 gap-8 max-w-md mx-auto items-stretch transition-all duration-300";
 
+                // Valores e Economia da frequência Semanal do Curto
                 elPrecoSemanal.innerText = "R$ 200,00";
                 elSemanalInfo.innerHTML = `
                     <div class="flex justify-between items-center text-[11px]">
-                        <span class="text-gray-500">4 Escovas avulsas custam:</span>
+                        <span class="text-gray-500">4 Escovas avulsas custariam:</span>
                         <span class="font-medium text-gray-700 line-through">R$ 240,00</span>
                     </div>
                     <div class="flex justify-between items-center text-[11px] text-emerald-600 font-bold mt-1">
@@ -699,10 +701,16 @@
 
                 elBtnSemanal.setAttribute("onclick", "sendAgendamento('Clube da Escova (Plano Semanal Cabelo Curto - R$ 200/mês)')");
             } else {
-                // Informações para Cabelo Médio/Longo
+                // Para cabelo médio/longo, ambos os planos trazem vantagens reais, logo ambos aparecem
+                elCardQuinzenal.classList.remove('hidden');
+                
+                // Retorna o layout para 2 colunas no desktop
+                elGrid.className = "grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch transition-all duration-300";
+
+                // Valores e Economia da frequência Quinzenal do Médio/Longo
                 elQuinzenalInfo.innerHTML = `
                     <div class="flex justify-between items-center text-[11px]">
-                        <span class="text-gray-500">2 Escovas avulsas custam:</span>
+                        <span class="text-gray-500">2 Escovas avulsas custariam:</span>
                         <span class="font-medium text-gray-700 line-through">R$ 180,00</span>
                     </div>
                     <div class="flex justify-between items-center text-[11px] text-emerald-600 font-semibold mt-1">
@@ -711,10 +719,11 @@
                     </div>
                 `;
 
+                // Valores e Economia da frequência Semanal do Médio/Longo
                 elPrecoSemanal.innerText = "R$ 280,00";
                 elSemanalInfo.innerHTML = `
                     <div class="flex justify-between items-center text-[11px]">
-                        <span class="text-gray-500">4 Escovas avulsas custam:</span>
+                        <span class="text-gray-500">4 Escovas avulsas custariam:</span>
                         <span class="font-medium text-gray-700 line-through">R$ 360,00</span>
                     </div>
                     <div class="flex justify-between items-center text-[11px] text-emerald-600 font-bold mt-1">
